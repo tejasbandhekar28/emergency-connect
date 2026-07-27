@@ -1,0 +1,71 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ec-red: #dc2626;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smoothing */
+}
+
+body {
+  @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm outline-none transition
+      focus:border-primary-400 focus:ring-4 focus:ring-primary-100
+      dark:border-zinc-700 dark:bg-zinc-900 dark:focus:ring-primary-900/40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-2.5 text-sm
+      font-semibold text-white shadow-soft transition hover:bg-primary-700 active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 px-5 py-2.5
+      text-sm font-semibold transition hover:bg-zinc-50 active:scale-[0.98]
+      dark:border-zinc-700 dark:hover:bg-zinc-800;
+  }
+  .card {
+    @apply rounded-2xl border border-zinc-100 bg-white p-6 shadow-soft dark:border-zinc-800 dark:bg-zinc-900;
+  }
+  .section {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-zinc-300 dark:bg-zinc-700;
+}
+
+/* Leaflet dark-mode friendly popup */
+.leaflet-container {
+  @apply z-0 rounded-2xl;
+  font-family: inherit;
+}
