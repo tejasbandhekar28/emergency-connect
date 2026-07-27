@@ -10,10 +10,11 @@
 
 html {
   scroll-behavior: auto; /* Lenis handles smoothing */
+  overflow-x: hidden;
 }
 
 body {
-  @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
