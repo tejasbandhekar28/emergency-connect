@@ -89,10 +89,4 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ── Seed: admin account ─────────────────────────────────────
--- Email:    tejasbandhekar288@gmail.com
--- Password: Admin@1234   (bcrypt hash below, cost 12)
-INSERT INTO users (name, email, phone, password, role)
-SELECT 'System Admin', 'tejasbandhekar288@gmail.com', '9730331061',
-       '$2b$12$TVyEANok/wzwNKgk7TTBQuT5SyvWiQqmjzFZg.clTMYEIq4ST/bMS', 'admin'
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'tejasbandhekar288@gmail.com');
+
